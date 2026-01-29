@@ -1,0 +1,34 @@
+<server description="defaultServer">
+    <featureManager>
+        <feature>webProfile-10.0</feature>
+
+    </featureManager>
+    <basicRegistry id="defaultBasicRegistry" realm="BasicRealm">
+        <user name="username" password="password" />
+    </basicRegistry>
+    <keyStore id="defaultKeyStore" password="password" />
+    <httpEndpoint id="defaultHttpEndpoint" host="*" httpPort="9080" httpsPort="9443" />
+    <webApplication location="jbrew-app.war" contextRoot="/"/>
+
+    <!--configuracion del salida del log del server -->
+    <logging consoleFormat="SIMPLE" consoleLogLevel="INFO" />
+    <logging messageFormat="TBASIC" messageLogLevel="INFO" />
+    <!--logging traceFormat="ENHANCED" traceSpecification="*=all" /-->
+    <logging  traceSpecification="JPA=all" />
+
+    <!-- Configuraciond del datasourse par ala comunicacion con bd.  -->
+
+    <dataSource jndiName="jdbc/jbrewDS">
+        <jdbcDriver id="posgres-driver" libraryRef="jdbcLib"/>
+        <properties.postgresql serverName="${db.server.name}" portNumber="${db.port.number}"
+                               databaseName="jbrew"
+                               user="jbrewuser"
+                               password="jbrewUser2525"/>
+    </dataSource>
+
+    <!-- Referencia al driver JDBC de MySQL -->
+    <library id="jdbcLib">
+        <fileset dir="${driver.jdbc.dir}" includes="postgresql-*.jar"/>
+    </library>
+
+</server>

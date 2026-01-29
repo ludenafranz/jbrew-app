@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="primefaces">
+<ui:composition template="WEB-INF/template/base.xhtml">
+    <ui:define name="title-view">J-Brew 1.0 - Ingreso </ui:define>
+    <ui:define name="content">
+        <h:form>
+            <div class="card">
+                <p:messages showDetail="true" skipDetailIfEqualsSummary="true">
+                    <p:autoUpdate/>
+                </p:messages>
+                <!--Contenido Principal -->
+                <p:panel id="panel" header="Inicio de Sesion" styleClass="mb-3">
+                    <h:panelGrid columns="4" cellpadding="7">
+                        <p:outputLabel for="username" value="Usuario: *"/>
+                        <p:inputText id="username" value="#{authenticationController.username}" required="true" label="username" style="width: 12rem">
+                            <f:validateLength minimum="5"/>
+                        </p:inputText>
+                        <p:message for="username" display="icon" showDetail="true"/>
+                        <h:outputText value=""/>
+
+                        <p:outputLabel for="password" value="Contraseña"/>
+                        <p:password id="password" value="#{authenticationController.password}" toggleMask="true" redisplay="true" style="width: 12rem"/>
+                        <h:outputText value=""/>
+
+                        <br/>
+                        <p:commandButton value="Ingresar" icon="pi pi-user" action="#{authenticationController.login()}"  styleClass="ui-button-raised" />
+                        <p:commandButton value="Cancelar" icon="pi pi-check" action="Index.xhtml?faces-redirect=true" styleClass="ui-button-raised ui-button-secondary" />
+
+                    </h:panelGrid>
+                </p:panel>
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>
+</html>
